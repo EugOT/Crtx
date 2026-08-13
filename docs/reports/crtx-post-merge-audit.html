@@ -102,7 +102,7 @@
       <p>Evidence-backed status for the Zig-native Crtx repository after PR #5 and PR #7 merged.</p>
       <div class="meta">
         <div class="tile"><div class="label">Observed</div><div class="value">2026-06-21 14:51:54 UTC</div></div>
-        <div class="tile"><div class="label">Host</div><div class="value">Evgeniis-MacBook-Pro</div></div>
+        <div class="tile"><div class="label">Host</div><div class="value">operator workstation</div></div>
         <div class="tile"><div class="label">Branch</div><div class="value">test/crtx-post-merge-audit-20260621</div></div>
         <div class="tile"><div class="label">HEAD</div><div class="value">e87d9d33ae7146fb61922124a443f7b54f122ad7</div></div>
       </div>
@@ -112,7 +112,7 @@
       <div class="tile"><div class="label">Rewrite State</div><div class="value ok">Native Zig on main</div></div>
       <div class="tile"><div class="label">Current PR</div><div class="value ok">#8 draft open</div></div>
       <div class="tile"><div class="label">Tracked Python/JS</div><div class="value ok">None found</div></div>
-      <div class="tile"><div class="label">Report Host</div><div class="value warn">Prepared locally; himalayas publish blocked</div></div>
+      <div class="tile"><div class="label">Report Host</div><div class="value warn">Prepared locally; remote publish blocked</div></div>
     </section>
 
     <details open>
@@ -148,7 +148,8 @@
         <li class="warn">Stable <code>zig@0.16.0</code> fuzzer failed inside Zig test runner with a <code>builtin.StackTrace</code>/<code>debug.StackTrace</code> mismatch.</li>
         <li class="ok">CLI smoke test passed for <code>doctor</code>, <code>remember</code>, <code>recall</code>, and <code>stats</code>.</li>
         <li class="ok">MCP smoke test passed for <code>initialize</code>, <code>tools/list</code>, and scalar-argument <code>memory_stats</code>.</li>
-        <li class="ok">Gitleaks scanned 1124 commits and found no leaks; <code>veles-cli vulnerability scan</code> reported zero findings.</li>
+        <li class="ok">Gitleaks scanned 1124 commits and found no leaks.</li>
+        <li><code>veles-cli vulnerability scan</code> was recorded as reporting zero findings; this does not satisfy the separately named <code>veles</code> validation gate.</li>
         <li class="ok">Tracked file and runnable-doc scans found no Python/JavaScript runtime surface.</li>
         <li class="ok">PR CI and CodeRabbit completed successfully after the first push; the first CodeRabbit review requested deterministic MCP argument regression tests, and this follow-up adds them.</li>
       </ul>
@@ -161,8 +162,8 @@
         <li>This checkout is not a <code>jj</code> repository.</li>
         <li><code>veles</code>, <code>ziglint</code>, <code>zigdoc</code>, <code>actionlint</code>, and direct <code>claude-zig-quality</code> commands are not on <code>PATH</code>.</li>
         <li>Local CodeRabbit review stalled without findings before PR creation; PR CodeRabbit completed remotely after adding the required <code>review-ready</code> label.</li>
-        <li>Meshnet HTTP <code>http://100.100.39.44:4000</code> timed out from the MacBook.</li>
-        <li>SSH to <code>himalayas</code> succeeded, but publishing failed because the Data volume is at 100% with about 145 MiB available and destination writes fail.</li>
+        <li>Meshnet HTTP to the redacted report-host endpoint timed out from the operator workstation.</li>
+        <li>SSH to the report host succeeded, but publishing failed because the Data volume was full and destination writes failed.</li>
       </ul>
     </details>
 
